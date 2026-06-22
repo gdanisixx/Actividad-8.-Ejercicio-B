@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel de Datos: Pobreza en México (2008-2018)</title>
+    <script type="text/javascript" src="https://www.gstatic.com/charts/loader.js"></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f7f6;
+            margin: 0;
+            padding: 20px;
+        }
+        h1 {
+            text-align: center;
+            color: #333;
+        }
+        .dashboard {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-around;
+            gap: 20px;
+        }
+        .chart-container {
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            padding: 15px;
+            width: 45%;
+            min-width: 400px;
+        }
+        .chart {
+            width: 100%;
+            height: 300px;
+        }
+    </style>
+    <script type="text/javascript">
+        // Cargar la API de Visualización
+        google.charts.load('current', {'packages':['corechart']});
+        google.charts.setOnLoadCallback(drawCharts);
+
+        function drawCharts() {
+            // 1. Gráfico de Columnas (Pobreza General)
+            var data1 = google.visualization.arrayToDataTable([
+                ['Año', 'Millones de Personas', { role: 'style' }],
+                ['2008', 49.5, 'color: #3366cc'],
+                ['2018', 52.4, 'color: #dc3912']
+            ]);
+            var options1 = {
+                title: 'Población en situación de pobreza (Millones)',
+                legend: { position: 'none' },
+                hAxis: { title: 'Año' },
+                vAxis: { title: 'Millones de personas', minValue: 0 }
+            };
+            var chart1 = new google.visualization.ColumnChart(document.getElementById('chart_div1'));
+            chart1.draw(data1, options1);
+
+            // 2. Gráfico de Pastel (Distribución 2018)
+            var data2 = google.visualization.arrayToDataTable([
+                ['Condición', 'Porcentaje'],
+                ['Situación de pobreza', 41.9],
+                ['Vulnerables por carencias', 29.3],
+                ['Vulnerables por ingresos', 6.9],
+                ['No pobres y no vulnerables', 21.9]
+            ]);
+            var options2 = {
+                title: 'Distribución de la población en 2018 (%)'
+            };
+            var chart2 = new google.visualization.PieChart(document.getElementById('chart_div2'));
+            chart2.draw(data2, options2);
+
+            // 3. Gráfico de Líneas (Evolución Pobreza Extrema)
+            var data3 = google.visualization.arrayToDataTable([
+                ['Año', 'Pobreza Extrema (%)'],
+                ['2008', 11.0], ['2010', 11.3], ['2012', 9.8],
+                ['2014', 9.5], ['2016', 7.6], ['2018', 7.4]
+            ]);
+            var options3 = {
+                title: 'Evolución de la Pobreza Extrema (2008-2018)',
+                curveType: 'function',
+                legend: { position: 'bottom' },
+                vAxis: { title: 'Porcentaje (%)' }
+            };
+            var chart3 = new google.visualization.LineChart(document.getElementById('chart_div3'));
+            chart3.draw(data3, options3);
+
+            // 4. Gráfico de Barras Horizontales (Carencias Sociales)
+            var data4 = google.visualization.arrayToDataTable([
+                ['Carencia Social', 'Millones de Personas', { role: 'style' }],
+                ['Seguridad Social', 71.7, '#ff9900'],
+                ['Alimentación', 25.5, '#109618'],
+                ['Servicios de vivienda', 24.7, '#990099'],
+                ['Rezago educativo', 21.1, '#0099c6'],
+                ['Salud', 20.2, '#dd4477'],
+                ['Calidad de vivienda', 13.8, '#66aa00']
+            ]);
+            var options4 = {
+                title: 'Población con carencias sociales en 2018 (Millones)',
+                bars: 'horizontal',
+                legend: { position: 'none' }
+            };
+            var chart4 = new google.visualization.BarChart(document.getElementById('chart_div4'));
+            chart4.draw(data4, options4);
+
+            // 5. Gráfico de Anillo / Donut (Urbano vs Rural)
+            var data5 = google.visualization.arrayToDataTable([
+                ['Entorno', 'Porcentaje de Pobreza'],
+                ['Urbano', 37.6],
+                ['Rural', 55.3]
+            ]);
+            var options5 = {
+                title: 'Porcentaje de Pobreza por Entorno (2018)',
+                pieHole: 0.4,
+                colors: ['#316395', '#b82e2e']
+            };
+            var chart5 = new google.visualization.PieChart(document.getElementById('chart_div5'));
+            chart5.draw(data5, options5);
+        }
+    </script>
+</head>
+<body>
+    <h1>Panel de Datos CONEVAL (2008-2018)</h1>
+    <div class="dashboard">
+        <div class="chart-container"><div id="chart_div1" class="chart"></div></div>
+        <div class="chart-container"><div id="chart_div2" class="chart"></div></div>
+        <div class="chart-container"><div id="chart_div3" class="chart"></div></div>
+        <div class="chart-container"><div id="chart_div4" class="chart"></div></div>
+        <div class="chart-container"><div id="chart_div5" class="chart"></div></div>
+    </div>
+</body>
+</html>
